@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOEL Mundial | Admin</title>
+
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0a0a0a;
+      --panel: #0d0f12;
+      --panel-2: #12151b;
+      --panel-3: #0f1722;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(214, 182, 69, 0.22);
+
+      --text: #f4f6f9;
+      --muted: #adb4bf;
+      --gold: #d6b645;
+      --gold-soft: #8d7423;
+      --blue-dark: #132033;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+
+      --cursante: #8fcf9d;
+      --cursante-strong: #62c678;
+      --cursante-dark: #2d6b3a;
+      --cursante-soft: rgba(143, 207, 157, 0.12);
+      --cursante-border: rgba(143, 207, 157, 0.34);
+
+      --danger: #ff8080;
+      --danger-soft: rgba(255, 128, 128, 0.12);
+      --warning: #ffcf70;
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --max-width: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(143, 207, 157, 0.08), transparent 32%),
+        radial-gradient(circle at top right, rgba(214, 182, 69, 0.08), transparent 28%),
+        linear-gradient(180deg, #030303 0%, #07090d 45%, #040404 100%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(180deg, #0b0d10 0%, #090b0e 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      background: #080808;
+      border: 1px solid rgba(214, 182, 69, 0.28);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-kicker {
+      display: block;
+      color: var(--cursante);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(24px, 4vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .brand-text p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 760px;
+    }
+
+    .top-actions {
+      min-width: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-box {
+      width: 100%;
+      text-align: right;
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .status-box strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 4px;
+      color: white;
+    }
+
+    .status-box span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn,
+    .link-btn {
+      border: 1px solid var(--border);
+      background: #0c1118;
+      color: white;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 1000;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover,
+    .link-btn:hover {
+      border-color: var(--cursante-border);
+      color: var(--cursante);
+      transform: translateY(-1px);
+    }
+
+    .btn.gold {
+      background: linear-gradient(180deg, var(--gold) 0%, #a88424 100%);
+      color: #111;
+      border-color: rgba(214, 182, 69, 0.55);
+    }
+
+    .btn.green {
+      background: linear-gradient(180deg, var(--cursante) 0%, var(--cursante-strong) 100%);
+      color: #08110b;
+      border-color: var(--cursante-border);
+    }
+
+    .btn.danger {
+      background: var(--danger-soft);
+      color: #ffd4d4;
+      border-color: rgba(255, 128, 128, 0.28);
+    }
+
+    .btn.small {
+      padding: 8px 10px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    .login-card,
+    .panel,
+    .card,
+    .stat-card {
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .login-card {
+      max-width: 480px;
+      margin: 26px auto 0;
+      padding: 22px;
+    }
+
+    .login-card h2 {
+      color: white;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .form-grid.one {
+      grid-template-columns: 1fr;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: #0b1018;
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.15s ease;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--cursante-border);
+      box-shadow: 0 0 0 3px rgba(143, 207, 157, 0.07);
+    }
+
+    select option {
+      background: #0b1018;
+      color: white;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 14px;
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      background: #0c1118;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-weight: 1000;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .tab:hover {
+      color: white;
+      border-color: var(--cursante-border);
+    }
+
+    .tab.active {
+      background: linear-gradient(180deg, var(--cursante) 0%, var(--cursante-strong) 100%);
+      color: #08110b;
+      border-color: var(--cursante-border);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: white;
+      font-size: 24px;
+    }
+
+    .section-title {
+      margin-bottom: 10px;
+    }
+
+    .section-title h3 {
+      font-size: 18px;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title h3 {
+      color: white;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .panel-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card h4 {
+      color: white;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip,
+    .player-line,
+    .side {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .chip {
+      background: #0b1018;
+      border: 1px solid var(--border);
+      color: #d4d9e0;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .chip.green {
+      color: var(--cursante);
+      border-color: var(--cursante-border);
+      background: var(--cursante-soft);
+    }
+
+    .chip.gold {
+      color: var(--gold);
+      border-color: rgba(214, 182, 69, 0.28);
+      background: rgba(214, 182, 69, 0.08);
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #121822;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cursante);
+      font-weight: 1000;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .table-scroll {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #0b1018;
+    }
+
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      color: #dbe1ea;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 900;
+      background: #0a0f16;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .left {
+      text-align: left;
+    }
+
+    .match-card {
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .match-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .vs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-box {
+      min-width: 150px;
+      text-align: center;
+      display: grid;
+      gap: 8px;
+    }
+
+    .score-label {
+      background: #06090d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 15px;
+      font-weight: 1000;
+      color: white;
+    }
+
+    .score-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .score-inputs input {
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: 10px;
+    }
+
+    .right {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .winner {
+      color: var(--cursante);
+    }
+
+    .rounds {
+      display: flex;
+      gap: 16px;
+      overflow: auto;
+      padding-bottom: 8px;
+    }
+
+    .round-card {
+      min-width: 340px;
+      flex: 0 0 340px;
+    }
+
+    .notice,
+    .empty,
+    .error {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .notice {
+      text-align: left;
+      border-color: var(--cursante-border);
+      background:
+        linear-gradient(180deg, rgba(143, 207, 157, 0.08) 0%, rgba(16, 21, 29, 1) 100%);
+    }
+
+    .error strong {
+      color: var(--danger);
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 420px;
+      background: #0b1018;
+      border: 1px solid var(--cursante-border);
+      color: white;
+      padding: 14px 16px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .toast.error {
+      border-color: rgba(255, 128, 128, 0.36);
+      background: #160d0f;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .loading {
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    @media (max-width: 1100px) {
+      .tabs,
+      .stats,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .status-box {
+        text-align: left;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .vs {
+        grid-template-columns: 1fr;
+      }
+
+      .score-box {
+        width: 100%;
+      }
+
+      .right {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section class="topbar">
+      <div class="brand">
+        <div class="brand-logo-box">
+          <img src="/boel.png" alt="Logo BOEL" class="brand-logo" />
+        </div>
+
+        <div class="brand-text">
+          <span class="brand-kicker">Brigada 00.EE. • Panel de administración</span>
+          <h1>BOEL Mundial Admin</h1>
+          <p>
+            Gestión de cursantes, grupos, puntajes, partidos y fase eliminatoria del mundial.
+          </p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="status-box">
+          <strong id="serverStatus">Sin sesión</strong>
+          <span id="serverText">Inicia sesión como administrador</span>
+        </div>
+
+        <div class="action-row">
+          <button class="btn" id="refreshBtn">Actualizar</button>
+          <a class="link-btn" href="/index.html">Ver público</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="loginPanel" class="login-card">
+      <h2>Acceso admin</h2>
+      <p>Usa una cuenta con rol administrador. Por defecto: <b>root</b> / <b>cambiame123</b>.</p>
+
+      <form id="loginForm" class="form-grid one">
+        <div class="field">
+          <label>Usuario</label>
+          <input id="loginUser" type="text" value="root" autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label>Contraseña</label>
+          <input id="loginPass" type="password" value="cambiame123" autocomplete="current-password" />
+        </div>
+
+        <button class="btn green" type="submit">Entrar al panel</button>
+      </form>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <section class="toolbar">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar cursante, grupo o partido..."
+          autocomplete="off"
+        />
+        <button class="btn danger" id="logoutBtn">Cerrar sesión</button>
+      </section>
+
+      <section class="tabs">
+        <button class="tab active" data-tab="resumen">Resumen</button>
+        <button class="tab" data-tab="cursantes">Cursantes</button>
+        <button class="tab" data-tab="grupos">Grupos</button>
+        <button class="tab" data-tab="partidos">Partidos</button>
+        <button class="tab" data-tab="eliminatorias">Eliminatorias</button>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span>Cursantes</span>
+          <strong id="statCursantes">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Grupos</span>
+          <strong id="statGrupos">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Partidos jugados</span>
+          <strong id="statPartidos">0/0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Puntos</span>
+          <strong id="statPuntos">V3 E1 D0</strong>
+        </article>
+      </section>
+
+      <section id="panelResumen" class="tab-panel active">
+        <div class="section-title">
+          <h3>Resumen general</h3>
+          <p>Estado actual del mundial y configuración básica.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Configuración del mundial</h3>
+                <p>Cambia el nombre y los puntos de la fase de grupos.</p>
+              </div>
+            </div>
+
+            <form id="configForm" class="form-grid">
+              <div class="field">
+                <label>Nombre del mundial</label>
+                <input id="configNombre" type="text" placeholder="BOEL Mundial MC" />
+              </div>
+
+              <div class="field">
+                <label>Victoria</label>
+                <input id="puntosVictoria" type="number" min="0" value="3" />
+              </div>
+
+              <div class="field">
+                <label>Empate</label>
+                <input id="puntosEmpate" type="number" min="0" value="1" />
+              </div>
+
+              <div class="field">
+                <label>Derrota</label>
+                <input id="puntosDerrota" type="number" min="0" value="0" />
+              </div>
+
+              <button class="btn green" type="submit">Guardar configuración</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Acciones rápidas</h3>
+                <p>Genera calendario y eliminatorias con los datos actuales.</p>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn green" id="generateAllMatchesBtn">Generar partidos de grupos</button>
+              <button class="btn gold" id="generateBracketBtn">Generar eliminatorias</button>
+              <button class="btn danger" id="resetBracketBtn">Reiniciar eliminatorias</button>
+            </div>
+
+            <div class="notice" style="margin-top:14px">
+              Las eliminatorias usan los clasificados de cada grupo. Si cambias resultados de grupos, vuelve a generar eliminatorias.
+            </div>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Vista rápida de grupos</h3>
+              <p>Resumen de capacidad, clasificados y miembros.</p>
+            </div>
+          </div>
+
+          <div id="resumenGrupos" class="list"></div>
+        </div>
+      </section>
+
+      <section id="panelCursantes" class="tab-panel">
+        <div class="section-title">
+          <h3>Cursantes</h3>
+          <p>Registra, modifica o elimina usuarios de Minecraft.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Registrar cursante</h3>
+              <p>Si el usuario de MC existe, se mostrará su cabeza; si no, aparecerá un signo de interrogación.</p>
+            </div>
+          </div>
+
+          <form id="cursanteForm" class="form-grid">
+            <div class="field">
+              <label>Usuario de Minecraft</label>
+              <input id="newUsername" type="text" placeholder="Ej. wKoraii" />
+            </div>
+
+            <div class="field">
+              <label>Grupo</label>
+              <select id="newGrupo"></select>
+            </div>
+
+            <button class="btn green" type="submit">Registrar cursante</button>
+          </form>
+        </div>
+
+        <div id="cursantesList" class="list"></div>
+      </section>
+
+      <section id="panelGrupos" class="tab-panel">
+        <div class="section-title">
+          <h3>Grupos</h3>
+          <p>Crea grupos de 4 o 5 miembros y configura cuántos pasan por grupo.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Crear grupo</h3>
+                <p>Configura cupos y cantidad de clasificados.</p>
+              </div>
+            </div>
+
+            <form id="grupoForm" class="form-grid">
+              <div class="field">
+                <label>Nombre</label>
+                <input id="newGrupoNombre" type="text" placeholder="Grupo A" />
+              </div>
+
+              <div class="field">
+                <label>Cupos</label>
+                <select id="newGrupoCupos">
+                  <option value="4">4 miembros</option>
+                  <option value="5">5 miembros</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Clasificados</label>
+                <input id="newGrupoClasificados" type="number" min="1" max="5" value="2" />
+              </div>
+
+              <button class="btn green" type="submit">Crear grupo</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Crear grupos en lote</h3>
+                <p>Ejemplo: A, B, C, D con cupos y clasificados iguales.</p>
+              </div>
+            </div>
+
+            <form id="bulkGrupoForm" class="form-grid">
+              <div class="field">
+                <label>Prefijo</label>
+                <input id="bulkPrefix" type="text" value="Grupo" />
+              </div>
+
+              <div class="field">
+                <label>Letras</label>
+                <input id="bulkLetters" type="text" value="A,B,C,D" />
+              </div>
+
+              <div class="field">
+                <label>Cupos</label>
+                <select id="bulkCupos">
+                  <option value="4">4 miembros</option>
+                  <option value="5">5 miembros</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Clasificados</label>
+                <input id="bulkClasificados" type="number" min="1" max="5" value="2" />
+              </div>
+
+              <button class="btn green" type="submit">Crear lote</button>
+            </form>
+          </article>
+        </div>
+
+        <div id="gruposList" class="list"></div>
+      </section>
+
+      <section id="panelPartidos" class="tab-panel">
+        <div class="section-title">
+          <h3>Partidos</h3>
+          <p>Registra resultados de grupos y eliminatorias.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Calendario</h3>
+              <p>Los empates están permitidos en grupos. En eliminatorias, usa penales si empatan.</p>
+            </div>
+
+            <button class="btn green small" id="generateAllMatchesBtn2">Generar grupos</button>
+          </div>
+
+          <div id="partidosList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="panelEliminatorias" class="tab-panel">
+        <div class="section-title">
+          <h3>Eliminatorias</h3>
+          <p>Llaves generadas con los clasificados de cada grupo.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Control de fase eliminatoria</h3>
+              <p>Genera, actualiza resultados y reinicia la llave si hace falta.</p>
+            </div>
+
+            <div class="actions" style="margin-top:0">
+              <button class="btn gold small" id="generateBracketBtn2">Generar</button>
+              <button class="btn danger small" id="resetBracketBtn2">Reiniciar</button>
+            </div>
+          </div>
+
+          <div id="championBox"></div>
+          <div id="eliminatoriasList" class="rounds"></div>
+        </div>
+      </section>
+    </section>
+
+    <p class="footer-note">
+      BOEL Mundial Admin · Panel conectado al backend del sistema.
+    </p>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_BASE = "/api";
+
+    const state = {
+      auth: null,
+      data: null,
+      activeTab: "resumen",
+      search: ""
+    };
+
+    const els = {
+      loginPanel: document.getElementById("loginPanel"),
+      appPanel: document.getElementById("appPanel"),
+      loginForm: document.getElementById("loginForm"),
+      loginUser: document.getElementById("loginUser"),
+      loginPass: document.getElementById("loginPass"),
+
+      serverStatus: document.getElementById("serverStatus"),
+      serverText: document.getElementById("serverText"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      logoutBtn: document.getElementById("logoutBtn"),
+      searchInput: document.getElementById("searchInput"),
+
+      tabs: document.querySelectorAll(".tab"),
+      panels: {
+        resumen: document.getElementById("panelResumen"),
+        cursantes: document.getElementById("panelCursantes"),
+        grupos: document.getElementById("panelGrupos"),
+        partidos: document.getElementById("panelPartidos"),
+        eliminatorias: document.getElementById("panelEliminatorias")
+      },
+
+      statCursantes: document.getElementById("statCursantes"),
+      statGrupos: document.getElementById("statGrupos"),
+      statPartidos: document.getElementById("statPartidos"),
+      statPuntos: document.getElementById("statPuntos"),
+
+      configForm: document.getElementById("configForm"),
+      configNombre: document.getElementById("configNombre"),
+      puntosVictoria: document.getElementById("puntosVictoria"),
+      puntosEmpate: document.getElementById("puntosEmpate"),
+      puntosDerrota: document.getElementById("puntosDerrota"),
+
+      resumenGrupos: document.getElementById("resumenGrupos"),
+
+      cursanteForm: document.getElementById("cursanteForm"),
+      newUsername: document.getElementById("newUsername"),
+      newGrupo: document.getElementById("newGrupo"),
+      cursantesList: document.getElementById("cursantesList"),
+
+      grupoForm: document.getElementById("grupoForm"),
+      newGrupoNombre: document.getElementById("newGrupoNombre"),
+      newGrupoCupos: document.getElementById("newGrupoCupos"),
+      newGrupoClasificados: document.getElementById("newGrupoClasificados"),
+
+      bulkGrupoForm: document.getElementById("bulkGrupoForm"),
+      bulkPrefix: document.getElementById("bulkPrefix"),
+      bulkLetters: document.getElementById("bulkLetters"),
+      bulkCupos: document.getElementById("bulkCupos"),
+      bulkClasificados: document.getElementById("bulkClasificados"),
+
+      gruposList: document.getElementById("gruposList"),
+      partidosList: document.getElementById("partidosList"),
+      championBox: document.getElementById("championBox"),
+      eliminatoriasList: document.getElementById("eliminatoriasList"),
+
+      generateAllMatchesBtn: document.getElementById("generateAllMatchesBtn"),
+      generateAllMatchesBtn2: document.getElementById("generateAllMatchesBtn2"),
+      generateBracketBtn: document.getElementById("generateBracketBtn"),
+      generateBracketBtn2: document.getElementById("generateBracketBtn2"),
+      resetBracketBtn: document.getElementById("resetBracketBtn"),
+      resetBracketBtn2: document.getElementById("resetBracketBtn2"),
+
+      toast: document.getElementById("toast")
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function toast(message, type = "ok") {
+      els.toast.textContent = message;
+      els.toast.className = `toast show ${type === "error" ? "error" : ""}`;
+
+      setTimeout(() => {
+        els.toast.className = "toast";
+      }, 3200);
+    }
+
+    async function fetchJSON(url, options = {}) {
+      const response = await fetch(url, {
+        cache: "no-store",
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+
+      if (!response.ok) {
+        let message = `Error HTTP ${response.status}`;
+
+        try {
+          const data = await response.json();
+          message = data.error || data.message || message;
+        } catch {
+          message = await response.text() || message;
+        }
+
+        throw new Error(message);
+      }
+
+      return response.json();
+    }
+
+    function adminHeaders() {
+      return {
+        "x-admin-usuario": state.auth?.usuario || "",
+        "x-admin-password": state.auth?.contraseña || ""
+      };
+    }
+
+    async function adminRequest(url, method = "GET", body = undefined) {
+      return fetchJSON(url, {
+        method,
+        headers: adminHeaders(),
+        body: body === undefined ? undefined : JSON.stringify(body)
+      });
+    }
+
+    function getGrupoById(id) {
+      return (state.data?.grupos || []).find(g => g.id === id);
+    }
+
+    function getCursanteById(id) {
+      return (state.data?.cursantes || []).find(c => c.id === id);
+    }
+
+    function getGrupoName(id) {
+      if (!id) return "Sin grupo";
+      return getGrupoById(id)?.nombre || "Grupo no encontrado";
+    }
+
+    function playerAvatar(player) {
+      if (!player || !player.skinHeadUrl || player.minecraftEncontrado === false) {
+        return `<span class="avatar">?</span>`;
+      }
+
+      return `
+        <span class="avatar">
+          <img
+            src="${escapeHTML(player.skinHeadUrl)}"
+            alt="Skin de ${escapeHTML(player.username)}"
+            onerror="this.remove(); this.parentElement.textContent='?'"
+          />
+        </span>
+      `;
+    }
+
+    function playerName(player) {
+      return `<strong>${escapeHTML(player?.username || "Por definir")}</strong>`;
+    }
+
+    function playerChip(player) {
+      return `<span class="chip green">${playerAvatar(player)} ${playerName(player)}</span>`;
+    }
+
+    function side(player, right = false, winner = false) {
+      const content = right
+        ? `${playerName(player)} ${playerAvatar(player)}`
+        : `${playerAvatar(player)} ${playerName(player)}`;
+
+      return `<div class="side ${right ? "right" : ""} ${winner ? "winner" : ""}">${content}</div>`;
+    }
+
+    function getMatchPlayer(match, sideName) {
+      const direct = match[sideName];
+      if (direct) return direct;
+
+      const id = sideName === "local" ? match.localId : match.visitanteId;
+      return getCursanteById(id) || null;
+    }
+
+    function matchScore(match) {
+      if (match.estado === "bye") return "BYE";
+      if (match.estado !== "jugado") return "VS";
+
+      let text = `${match.golesLocal ?? 0} - ${match.golesVisitante ?? 0}`;
+
+      if (
+        match.penalesLocal !== null &&
+        match.penalesLocal !== undefined &&
+        match.penalesVisitante !== null &&
+        match.penalesVisitante !== undefined
+      ) {
+        text += `<br><small>PEN ${match.penalesLocal}-${match.penalesVisitante}</small>`;
+      }
+
+      return text;
+    }
+
+    function grupoOptions(selectedId = "") {
+      const grupos = state.data?.grupos || [];
+
+      return `
+        <option value="">Sin grupo</option>
+        ${grupos.map(group => `
+          <option value="${escapeHTML(group.id)}" ${group.id === selectedId ? "selected" : ""}>
+            ${escapeHTML(group.nombre)}
+          </option>
+        `).join("")}
+      `;
+    }
+
+    function queryMatches(value) {
+      const q = state.search.trim().toLowerCase();
+      if (!q) return true;
+
+      return String(value || "").toLowerCase().includes(q);
+    }
+
+    function updateStats() {
+      const data = state.data || {};
+      const config = data.config || {};
+      const partidos = data.partidos || [];
+      const eliminatorias = data.eliminatorias || {};
+      const elimPartidos = (eliminatorias.rondas || []).flatMap(r => r.partidos || []);
+      const allMatches = [...partidos, ...elimPartidos];
+      const jugados = allMatches.filter(p => p.estado === "jugado" || p.estado === "bye").length;
+
+      els.statCursantes.textContent = data.cursantes?.length || 0;
+      els.statGrupos.textContent = data.grupos?.length || 0;
+      els.statPartidos.textContent = `${jugados}/${allMatches.length}`;
+      els.statPuntos.textContent = `V${config.puntosVictoria ?? 3} E${config.puntosEmpate ?? 1} D${config.puntosDerrota ?? 0}`;
+
+      els.configNombre.value = config.nombre || "BOEL Mundial MC";
+      els.puntosVictoria.value = config.puntosVictoria ?? 3;
+      els.puntosEmpate.value = config.puntosEmpate ?? 1;
+      els.puntosDerrota.value = config.puntosDerrota ?? 0;
+    }
+
+    function renderGrupoSelects() {
+      els.newGrupo.innerHTML = grupoOptions("");
+    }
+
+    function renderResumen() {
+      const grupos = state.data?.grupos || [];
+
+      if (!grupos.length) {
+        els.resumenGrupos.innerHTML = `<div class="empty">Aún no hay grupos creados.</div>`;
+        return;
+      }
+
+      els.resumenGrupos.innerHTML = grupos.map(group => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h4>${escapeHTML(group.nombre)}</h4>
+              <p>${group.cantidad ?? (group.cursantes || []).length}/${group.cupos || "—"} cursantes · pasan ${group.clasificados ?? 2}</p>
+            </div>
+            <span class="chip green">Grupo</span>
+          </div>
+
+          <div class="meta">
+            ${(group.cursantes || []).length
+              ? group.cursantes.map(playerChip).join("")
+              : `<span class="chip">Sin miembros</span>`
+            }
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCursantes() {
+      const cursantes = (state.data?.cursantes || []).filter(player =>
+        queryMatches(player.username) || queryMatches(getGrupoName(player.grupoId))
+      );
+
+      if (!cursantes.length) {
+        els.cursantesList.innerHTML = `<div class="empty">No hay cursantes para mostrar.</div>`;
+        return;
+      }
+
+      els.cursantesList.innerHTML = cursantes.map(player => `
+        <article class="card">
+          <div class="card-top">
+            <div class="player-line">
+              ${playerAvatar(player)}
+              <div>
+                <h4>${escapeHTML(player.username)}</h4>
+                <p>${escapeHTML(getGrupoName(player.grupoId))}</p>
+              </div>
+            </div>
+
+            <span class="chip ${player.minecraftEncontrado === false ? "" : "green"}">
+              ${player.minecraftEncontrado === false ? "MC no encontrado" : "MC encontrado"}
+            </span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Editar usuario</label>
+              <input id="username-${player.id}" value="${escapeHTML(player.username)}" />
+            </div>
+
+            <div class="field">
+              <label>Grupo</label>
+              <select id="grupo-${player.id}">
+                ${grupoOptions(player.grupoId || "")}
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn green small" onclick="actualizarCursante('${player.id}')">Guardar cambios</button>
+            <button class="btn small" onclick="refrescarSkin('${player.id}')">Refrescar skin</button>
+            <button class="btn danger small" onclick="eliminarCursante('${player.id}')">Eliminar</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGrupos() {
+      const grupos = (state.data?.grupos || []).filter(group =>
+        queryMatches(group.nombre) ||
+        (group.cursantes || []).some(player => queryMatches(player.username))
+      );
+
+      if (!grupos.length) {
+        els.gruposList.innerHTML = `<div class="empty">No hay grupos para mostrar.</div>`;
+        return;
+      }
+
+      els.gruposList.innerHTML = grupos.map(group => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h4>${escapeHTML(group.nombre)}</h4>
+              <p>${group.cantidad ?? (group.cursantes || []).length}/${group.cupos || "—"} cursantes · pasan ${group.clasificados ?? 2}</p>
+            </div>
+            <span class="chip green">Grupo</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Nombre</label>
+              <input id="grupoNombre-${group.id}" value="${escapeHTML(group.nombre)}" />
+            </div>
+
+            <div class="field">
+              <label>Cupos</label>
+              <select id="grupoCupos-${group.id}">
+                <option value="4" ${Number(group.cupos) === 4 ? "selected" : ""}>4 miembros</option>
+                <option value="5" ${Number(group.cupos) === 5 ? "selected" : ""}>5 miembros</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Clasificados</label>
+              <input id="grupoClasificados-${group.id}" type="number" min="1" max="5" value="${group.clasificados ?? 2}" />
+            </div>
+          </div>
+
+          <div class="meta" style="margin-top:12px">
+            ${(group.cursantes || []).length
+              ? group.cursantes.map(playerChip).join("")
+              : `<span class="chip">Sin miembros</span>`
+            }
+          </div>
+
+          <div class="actions">
+            <button class="btn green small" onclick="actualizarGrupo('${group.id}')">Guardar grupo</button>
+            <button class="btn gold small" onclick="generarPartidosGrupo('${group.id}')">Generar partidos</button>
+            <button class="btn danger small" onclick="eliminarGrupo('${group.id}')">Eliminar grupo</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMatchCard(match, typeLabel = "Grupo") {
+      const local = getMatchPlayer(match, "local");
+      const visitante = getMatchPlayer(match, "visitante");
+      const localWinner = match.ganadorId && match.ganadorId === match.localId;
+      const visitorWinner = match.ganadorId && match.ganadorId === match.visitanteId;
+      const isElim = typeLabel.toLowerCase().includes("eliminatoria") || match.fase === "eliminatoria";
+
+      return `
+        <article class="match-card">
+          <div class="match-meta">
+            <span>${escapeHTML(typeLabel)} · ${escapeHTML(match.grupoNombre || match.rondaNombre || `Jornada ${match.jornada || "—"}`)}</span>
+            <span>${escapeHTML(match.estado || "pendiente")}</span>
+          </div>
+
+          <div class="vs">
+            ${side(local, false, localWinner)}
+
+            <div class="score-box">
+              <div class="score-label">${matchScore(match)}</div>
+
+              <div class="score-inputs">
+                <input id="gl-${match.id}" type="number" min="0" placeholder="L" value="${match.golesLocal ?? ""}" />
+                <input id="gv-${match.id}" type="number" min="0" placeholder="V" value="${match.golesVisitante ?? ""}" />
+              </div>
+
+              ${isElim ? `
+                <div class="score-inputs">
+                  <input id="pl-${match.id}" type="number" min="0" placeholder="Pen L" value="${match.penalesLocal ?? ""}" />
+                  <input id="pv-${match.id}" type="number" min="0" placeholder="Pen V" value="${match.penalesVisitante ?? ""}" />
+                </div>
+              ` : ""}
+            </div>
+
+            ${side(visitante, true, visitorWinner)}
+          </div>
+
+          <div class="actions">
+            <button class="btn green small" onclick="guardarResultado('${match.id}', ${isElim})">Guardar resultado</button>
+            <button class="btn small" onclick="resetPartido('${match.id}')">Reset</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPartidos() {
+      const partidos = (state.data?.partidos || []).filter(match => {
+        const local = getMatchPlayer(match, "local");
+        const visitante = getMatchPlayer(match, "visitante");
+
+        return (
+          queryMatches(match.grupoNombre) ||
+          queryMatches(local?.username) ||
+          queryMatches(visitante?.username)
+        );
+      });
+
+      if (!partidos.length) {
+        els.partidosList.innerHTML = `<div class="empty">No hay partidos de grupos generados.</div>`;
+        return;
+      }
+
+      els.partidosList.innerHTML = partidos.map(match =>
+        renderMatchCard(match, "Fase de grupos")
+      ).join("");
+    }
+
+    function renderEliminatorias() {
+      const eliminatorias = state.data?.eliminatorias || {};
+      const rounds = eliminatorias.rondas || [];
+
+      if (eliminatorias.campeon) {
+        els.championBox.innerHTML = `
+          <div class="notice" style="margin-bottom:14px">
+            <strong style="color:var(--cursante)">Campeón actual:</strong>
+            <span class="player-line" style="margin-top:10px">
+              ${playerAvatar(eliminatorias.campeon)}
+              ${playerName(eliminatorias.campeon)}
+            </span>
+          </div>
+        `;
+      } else {
+        els.championBox.innerHTML = "";
+      }
+
+      if (!rounds.length) {
+        els.eliminatoriasList.innerHTML = `<div class="empty">Todavía no hay eliminatorias generadas.</div>`;
+        return;
+      }
+
+      els.eliminatoriasList.innerHTML = rounds.map(round => {
+        const matches = (round.partidos || []).filter(match => {
+          const local = getMatchPlayer(match, "local");
+          const visitante = getMatchPlayer(match, "visitante");
+
+          return (
+            queryMatches(round.nombre) ||
+            queryMatches(local?.username) ||
+            queryMatches(visitante?.username)
+          );
+        });
+
+        return `
+          <article class="card round-card">
+            <div class="card-top">
+              <div>
+                <h4>${escapeHTML(round.nombre)}</h4>
+                <p>${matches.length} partido(s)</p>
+              </div>
+              <span class="chip gold">Ronda</span>
+            </div>
+
+            <div class="list">
+              ${matches.length
+                ? matches.map(match => renderMatchCard({ ...match, fase: "eliminatoria", rondaNombre: round.nombre }, "Eliminatoria")).join("")
+                : `<div class="empty">Sin partidos visibles.</div>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      if (!state.data) return;
+
+      updateStats();
+      renderGrupoSelects();
+      renderResumen();
+      renderCursantes();
+      renderGrupos();
+      renderPartidos();
+      renderEliminatorias();
+    }
+
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+
+      els.tabs.forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tab);
+      });
+
+      Object.entries(els.panels).forEach(([key, panel]) => {
+        panel.classList.toggle("active", key === tab);
+      });
+    }
+
+    async function loadMundial() {
+      document.body.classList.add("loading");
+      els.refreshBtn.disabled = true;
+
+      try {
+        state.data = await fetchJSON(`${API_BASE}/mundial`);
+
+        els.serverStatus.textContent = "Online";
+        els.serverText.textContent = `Sesión: ${state.auth?.usuario || "admin"}`;
+
+        render();
+      } catch (error) {
+        els.serverStatus.textContent = "Error";
+        els.serverText.textContent = "No se pudo cargar el mundial";
+        toast(error.message, "error");
+      } finally {
+        document.body.classList.remove("loading");
+        els.refreshBtn.disabled = false;
+      }
+    }
+
+    async function login(event) {
+      event.preventDefault();
+
+      const usuario = els.loginUser.value.trim();
+      const contraseña = els.loginPass.value;
+
+      if (!usuario || !contraseña) {
+        toast("Faltan usuario y contraseña.", "error");
+        return;
+      }
+
+      try {
+        const account = await fetchJSON(`${API_BASE}/login`, {
+          method: "POST",
+          body: JSON.stringify({
+            username: usuario,
+            password: contraseña
+          })
+        });
+
+        if (account.rol !== "admin") {
+          throw new Error("La cuenta no tiene rol de administrador.");
+        }
+
+        state.auth = { usuario, contraseña };
+
+        els.loginPanel.classList.add("hidden");
+        els.appPanel.classList.remove("hidden");
+        els.serverStatus.textContent = "Online";
+        els.serverText.textContent = `Sesión: ${usuario}`;
+
+        toast("Sesión iniciada.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    function logout() {
+      state.auth = null;
+      state.data = null;
+
+      els.appPanel.classList.add("hidden");
+      els.loginPanel.classList.remove("hidden");
+      els.serverStatus.textContent = "Sin sesión";
+      els.serverText.textContent = "Inicia sesión como administrador";
+
+      toast("Sesión cerrada.");
+    }
+
+    async function guardarConfig(event) {
+      event.preventDefault();
+
+      try {
+        const nombre = els.configNombre.value.trim();
+        const puntos = {
+          victoria: Number(els.puntosVictoria.value),
+          empate: Number(els.puntosEmpate.value),
+          derrota: Number(els.puntosDerrota.value)
+        };
+
+        if (nombre) {
+          await adminRequest(`${API_BASE}/admin/config`, "PATCH", { nombre });
+        }
+
+        await adminRequest(`${API_BASE}/admin/config/puntos`, "PATCH", puntos);
+
+        toast("Configuración guardada.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function crearCursante(event) {
+      event.preventDefault();
+
+      try {
+        const username = els.newUsername.value.trim();
+        const grupoId = els.newGrupo.value || null;
+
+        if (!username) {
+          toast("Escribe un usuario de Minecraft.", "error");
+          return;
+        }
+
+        await adminRequest(`${API_BASE}/admin/cursantes`, "POST", {
+          username,
+          grupoId
+        });
+
+        els.newUsername.value = "";
+        els.newGrupo.value = "";
+
+        toast("Cursante registrado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function actualizarCursante(id) {
+      try {
+        const username = document.getElementById(`username-${id}`).value.trim();
+        const grupoId = document.getElementById(`grupo-${id}`).value || null;
+
+        await adminRequest(`${API_BASE}/admin/cursantes/${id}`, "PATCH", {
+          username,
+          grupoId
+        });
+
+        toast("Cursante actualizado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function refrescarSkin(id) {
+      try {
+        await adminRequest(`${API_BASE}/admin/cursantes/${id}`, "PATCH", {
+          refrescarSkin: true
+        });
+
+        toast("Skin actualizada.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function eliminarCursante(id) {
+      if (!confirm("¿Eliminar este cursante?")) return;
+
+      try {
+        await adminRequest(`${API_BASE}/admin/cursantes/${id}`, "DELETE");
+        toast("Cursante eliminado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function crearGrupo(event) {
+      event.preventDefault();
+
+      try {
+        const nombre = els.newGrupoNombre.value.trim();
+        const cupos = Number(els.newGrupoCupos.value);
+        const clasificados = Number(els.newGrupoClasificados.value);
+
+        if (!nombre) {
+          toast("Escribe el nombre del grupo.", "error");
+          return;
+        }
+
+        await adminRequest(`${API_BASE}/admin/grupos`, "POST", {
+          nombre,
+          cupos,
+          clasificados
+        });
+
+        els.newGrupoNombre.value = "";
+        els.newGrupoClasificados.value = "2";
+
+        toast("Grupo creado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function crearGruposLote(event) {
+      event.preventDefault();
+
+      try {
+        const prefix = els.bulkPrefix.value.trim() || "Grupo";
+        const letters = els.bulkLetters.value
+          .split(",")
+          .map(v => v.trim())
+          .filter(Boolean);
+
+        const cupos = Number(els.bulkCupos.value);
+        const clasificados = Number(els.bulkClasificados.value);
+
+        if (!letters.length) {
+          toast("Escribe letras separadas por coma.", "error");
+          return;
+        }
+
+        const grupos = letters.map(letter => ({
+          nombre: `${prefix} ${letter}`,
+          cupos,
+          clasificados
+        }));
+
+        await adminRequest(`${API_BASE}/admin/grupos/bulk`, "POST", { grupos });
+
+        toast("Grupos creados.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function actualizarGrupo(id) {
+      try {
+        const nombre = document.getElementById(`grupoNombre-${id}`).value.trim();
+        const cupos = Number(document.getElementById(`grupoCupos-${id}`).value);
+        const clasificados = Number(document.getElementById(`grupoClasificados-${id}`).value);
+
+        await adminRequest(`${API_BASE}/admin/grupos/${id}`, "PATCH", {
+          nombre,
+          cupos,
+          clasificados
+        });
+
+        toast("Grupo actualizado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function eliminarGrupo(id) {
+      if (!confirm("¿Eliminar este grupo? Los cursantes podrían quedar sin grupo.")) return;
+
+      try {
+        await adminRequest(`${API_BASE}/admin/grupos/${id}`, "DELETE");
+        toast("Grupo eliminado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function generarPartidosGrupo(id) {
+      try {
+        await adminRequest(`${API_BASE}/admin/grupos/${id}/generar-partidos`, "POST");
+        toast("Partidos del grupo generados.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function generarTodosPartidos() {
+      try {
+        await adminRequest(`${API_BASE}/admin/grupos/generar-partidos`, "POST");
+        toast("Partidos de grupos generados.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function guardarResultado(id, isElim) {
+      try {
+        const golesLocal = document.getElementById(`gl-${id}`).value;
+        const golesVisitante = document.getElementById(`gv-${id}`).value;
+
+        if (golesLocal === "" || golesVisitante === "") {
+          toast("Faltan goles local/visitante.", "error");
+          return;
+        }
+
+        const body = {
+          golesLocal: Number(golesLocal),
+          golesVisitante: Number(golesVisitante)
+        };
+
+        if (isElim) {
+          const penalesLocal = document.getElementById(`pl-${id}`)?.value;
+          const penalesVisitante = document.getElementById(`pv-${id}`)?.value;
+
+          body.penalesLocal = penalesLocal === "" || penalesLocal === undefined ? null : Number(penalesLocal);
+          body.penalesVisitante = penalesVisitante === "" || penalesVisitante === undefined ? null : Number(penalesVisitante);
+        }
+
+        await adminRequest(`${API_BASE}/admin/partidos/${id}/resultado`, "PATCH", body);
+
+        toast("Resultado guardado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function resetPartido(id) {
+      if (!confirm("¿Resetear este partido?")) return;
+
+      try {
+        await adminRequest(`${API_BASE}/admin/partidos/${id}/reset`, "PATCH");
+        toast("Partido reseteado.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function generarEliminatorias() {
+      if (!confirm("¿Generar eliminatorias con los clasificados actuales?")) return;
+
+      try {
+        await adminRequest(`${API_BASE}/admin/eliminatorias/generar`, "POST");
+        toast("Eliminatorias generadas.");
+        await loadMundial();
+        setActiveTab("eliminatorias");
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    async function resetEliminatorias() {
+      if (!confirm("¿Reiniciar eliminatorias?")) return;
+
+      try {
+        await adminRequest(`${API_BASE}/admin/eliminatorias/reset`, "DELETE");
+        toast("Eliminatorias reiniciadas.");
+        await loadMundial();
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
+    els.loginForm.addEventListener("submit", login);
+    els.logoutBtn.addEventListener("click", logout);
+    els.refreshBtn.addEventListener("click", loadMundial);
+    els.configForm.addEventListener("submit", guardarConfig);
+    els.cursanteForm.addEventListener("submit", crearCursante);
+    els.grupoForm.addEventListener("submit", crearGrupo);
+    els.bulkGrupoForm.addEventListener("submit", crearGruposLote);
+
+    els.generateAllMatchesBtn.addEventListener("click", generarTodosPartidos);
+    els.generateAllMatchesBtn2.addEventListener("click", generarTodosPartidos);
+    els.generateBracketBtn.addEventListener("click", generarEliminatorias);
+    els.generateBracketBtn2.addEventListener("click", generarEliminatorias);
+    els.resetBracketBtn.addEventListener("click", resetEliminatorias);
+    els.resetBracketBtn2.addEventListener("click", resetEliminatorias);
+
+    els.searchInput.addEventListener("input", event => {
+      state.search = event.target.value;
+      render();
+    });
+
+    els.tabs.forEach(button => {
+      button.addEventListener("click", () => {
+        setActiveTab(button.dataset.tab);
+      });
+    });
+
+    setActiveTab("resumen");
+
+    window.actualizarCursante = actualizarCursante;
+    window.refrescarSkin = refrescarSkin;
+    window.eliminarCursante = eliminarCursante;
+    window.actualizarGrupo = actualizarGrupo;
+    window.eliminarGrupo = eliminarGrupo;
+    window.generarPartidosGrupo = generarPartidosGrupo;
+    window.guardarResultado = guardarResultado;
+    window.resetPartido = resetPartido;
+  </script>
+</body>
+</html>

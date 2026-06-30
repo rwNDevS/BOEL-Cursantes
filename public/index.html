@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOEL Mundial | Cursantes</title>
+
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0a0a0a;
+      --panel: #0d0f12;
+      --panel-2: #12151b;
+      --panel-3: #0f1722;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(214, 182, 69, 0.22);
+
+      --text: #f4f6f9;
+      --muted: #adb4bf;
+      --gold: #d6b645;
+      --gold-soft: #8d7423;
+      --blue-dark: #132033;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+
+      --cursante: #8fcf9d;
+      --cursante-strong: #62c678;
+      --cursante-dark: #2d6b3a;
+      --cursante-soft: rgba(143, 207, 157, 0.12);
+      --cursante-border: rgba(143, 207, 157, 0.34);
+
+      --danger: #ff8080;
+      --warning: #ffcf70;
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --max-width: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(143, 207, 157, 0.08), transparent 32%),
+        radial-gradient(circle at top right, rgba(214, 182, 69, 0.08), transparent 28%),
+        linear-gradient(180deg, #030303 0%, #07090d 45%, #040404 100%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(180deg, #0b0d10 0%, #090b0e 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      background: #080808;
+      border: 1px solid rgba(214, 182, 69, 0.28);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      display: block;
+      color: var(--cursante);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(24px, 4vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .brand-text p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 760px;
+    }
+
+    .top-actions {
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-box {
+      width: 100%;
+      text-align: right;
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .status-box strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 4px;
+      color: white;
+    }
+
+    .status-box span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn,
+    .admin-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #0c1118;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 1000;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover,
+    .admin-link:hover {
+      border-color: var(--cursante-border);
+      color: var(--cursante);
+      transform: translateY(-1px);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 14px;
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: #0b1018;
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.15s ease;
+    }
+
+    .search-box:focus {
+      border-color: var(--cursante-border);
+      box-shadow: 0 0 0 3px rgba(143, 207, 157, 0.07);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      background: #0c1118;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-weight: 1000;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .tab:hover {
+      color: white;
+      border-color: var(--cursante-border);
+    }
+
+    .tab.active {
+      background: linear-gradient(180deg, var(--cursante) 0%, var(--cursante-strong) 100%);
+      color: #08110b;
+      border-color: var(--cursante-border);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: white;
+      font-size: 24px;
+    }
+
+    .section-title {
+      margin-bottom: 10px;
+    }
+
+    .section-title h3 {
+      font-size: 18px;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .group-card,
+    .round-card,
+    .champion-card {
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0b1018;
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .card-head h3 {
+      color: white;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .card-head p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #0b1018;
+      border: 1px solid var(--border);
+      color: #d4d9e0;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .badge.green {
+      color: var(--cursante);
+      border-color: var(--cursante-border);
+      background: var(--cursante-soft);
+    }
+
+    .members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 16px 0;
+    }
+
+    .chip,
+    .player-line,
+    .side {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .chip {
+      background: #0b1018;
+      border: 1px solid var(--border);
+      color: #d4d9e0;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #121822;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cursante);
+      font-weight: 1000;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .table-scroll {
+      margin: 14px 16px 16px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #0b1018;
+    }
+
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      color: #dbe1ea;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 900;
+      background: #0a0f16;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .left {
+      text-align: left;
+    }
+
+    .qualify td {
+      background: rgba(143, 207, 157, 0.09);
+    }
+
+    .qualify .position-badge {
+      background: linear-gradient(180deg, var(--cursante) 0%, var(--cursante-strong) 100%);
+      color: #08110b;
+      border-color: var(--cursante-border);
+    }
+
+    .position-badge {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-grid;
+      place-items: center;
+      background: #111722;
+      border: 1px solid var(--border);
+      color: white;
+      font-weight: 1000;
+    }
+
+    .matches {
+      display: grid;
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+
+    .match-card {
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .match-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .vs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score {
+      min-width: 78px;
+      text-align: center;
+      background: #06090d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 15px;
+      font-weight: 1000;
+      color: white;
+    }
+
+    .right {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .winner {
+      color: var(--cursante);
+    }
+
+    .bracket {
+      display: flex;
+      gap: 16px;
+      overflow: auto;
+      padding-bottom: 8px;
+    }
+
+    .round-card {
+      min-width: 330px;
+      flex: 0 0 330px;
+    }
+
+    .champion-card {
+      padding: 18px;
+      margin-bottom: 16px;
+      border-color: var(--cursante-border);
+      background:
+        linear-gradient(180deg, rgba(143, 207, 157, 0.09) 0%, rgba(16, 21, 29, 1) 100%);
+    }
+
+    .champion-card span {
+      display: block;
+      color: var(--cursante);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 1000;
+      margin-bottom: 10px;
+    }
+
+    .champion-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 1000;
+      color: white;
+    }
+
+    .empty,
+    .error {
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: linear-gradient(180deg, #0b0d10 0%, #10151d 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .error strong {
+      color: var(--danger);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .loading {
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    @media (max-width: 1050px) {
+      .stats,
+      .groups-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .status-box {
+        text-align: left;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .vs {
+        grid-template-columns: 1fr;
+      }
+
+      .score {
+        width: 100%;
+      }
+
+      .right {
+        justify-content: flex-start;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section class="topbar">
+      <div class="brand">
+        <div class="brand-logo-box">
+          <img src="/boel.png" alt="Logo BOEL" class="brand-logo" />
+        </div>
+
+        <div class="brand-text">
+          <span class="brand-kicker">Brigada 00.EE. • Cursantes</span>
+          <h1 id="titulo">BOEL Mundial MC</h1>
+          <p id="subtitulo">
+            Sistema de grupos y eliminatorias para cursantes registrados en Minecraft.
+          </p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="status-box">
+          <strong id="serverStatus">Conectando...</strong>
+          <span id="serverText">Sincronizando con el backend</span>
+        </div>
+
+        <div class="action-row">
+          <button class="btn" id="refreshBtn">Actualizar</button>
+          <a class="admin-link" href="/admin.html">Admin</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        class="search-box"
+        type="text"
+        placeholder="Buscar cursante por nombre..."
+        autocomplete="off"
+      />
+      <span class="badge green" id="lastUpdate">Esperando datos</span>
+    </section>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="grupos">Fase de grupos</button>
+      <button class="tab" data-tab="eliminatorias">Eliminatorias</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Cursantes</span>
+        <strong id="statCursantes">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Grupos</span>
+        <strong id="statGrupos">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Partidos jugados</span>
+        <strong id="statPartidos">0/0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Puntos</span>
+        <strong id="statPuntos">V3 E1 D0</strong>
+      </article>
+    </section>
+
+    <section id="panelGrupos" class="tab-panel active">
+      <div class="section-title">
+        <h3>Fase de grupos</h3>
+        <p>Los primeros lugares marcados en verde clasifican según la configuración de cada grupo.</p>
+      </div>
+      <div id="groupsContainer" class="groups-grid"></div>
+    </section>
+
+    <section id="panelEliminatorias" class="tab-panel">
+      <div class="section-title">
+        <h3>Fase eliminatoria</h3>
+        <p>Llaves generadas automáticamente con los clasificados de la fase de grupos.</p>
+      </div>
+      <div id="championContainer"></div>
+      <div id="bracketContainer" class="bracket"></div>
+    </section>
+
+    <p class="footer-note">
+      BOEL Mundial · Vista pública conectada al backend del sistema.
+    </p>
+  </main>
+
+  <script>
+    const API_BASE = "/api";
+
+    const state = {
+      activeTab: "grupos",
+      search: "",
+      data: null
+    };
+
+    const els = {
+      serverStatus: document.getElementById("serverStatus"),
+      serverText: document.getElementById("serverText"),
+      titulo: document.getElementById("titulo"),
+      subtitulo: document.getElementById("subtitulo"),
+      lastUpdate: document.getElementById("lastUpdate"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      searchInput: document.getElementById("searchInput"),
+      tabs: document.querySelectorAll(".tab"),
+      panelGrupos: document.getElementById("panelGrupos"),
+      panelEliminatorias: document.getElementById("panelEliminatorias"),
+      statCursantes: document.getElementById("statCursantes"),
+      statGrupos: document.getElementById("statGrupos"),
+      statPartidos: document.getElementById("statPartidos"),
+      statPuntos: document.getElementById("statPuntos"),
+      groupsContainer: document.getElementById("groupsContainer"),
+      championContainer: document.getElementById("championContainer"),
+      bracketContainer: document.getElementById("bracketContainer")
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    async function fetchJSON(url) {
+      const response = await fetch(url, { cache: "no-store" });
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text || `Error HTTP ${response.status}`);
+      }
+
+      return response.json();
+    }
+
+    function playerAvatar(player) {
+      if (!player || !player.skinHeadUrl || player.minecraftEncontrado === false) {
+        return `<span class="avatar">?</span>`;
+      }
+
+      return `
+        <span class="avatar">
+          <img
+            src="${escapeHTML(player.skinHeadUrl)}"
+            alt="Skin de ${escapeHTML(player.username)}"
+            onerror="this.remove(); this.parentElement.textContent='?'"
+          />
+        </span>
+      `;
+    }
+
+    function playerName(player) {
+      return `<strong>${escapeHTML(player?.username || "Por definir")}</strong>`;
+    }
+
+    function playerChip(player) {
+      return `<span class="chip">${playerAvatar(player)} ${playerName(player)}</span>`;
+    }
+
+    function side(player, right = false, winner = false) {
+      const content = right
+        ? `${playerName(player)} ${playerAvatar(player)}`
+        : `${playerAvatar(player)} ${playerName(player)}`;
+
+      return `<div class="side ${right ? "right" : ""} ${winner ? "winner" : ""}">${content}</div>`;
+    }
+
+    function scoreText(match) {
+      if (!match) return "VS";
+      if (match.estado === "bye") return "BYE";
+      if (match.estado !== "jugado") return "VS";
+
+      let text = `${match.golesLocal ?? 0} - ${match.golesVisitante ?? 0}`;
+
+      if (
+        match.penalesLocal !== null &&
+        match.penalesLocal !== undefined &&
+        match.penalesVisitante !== null &&
+        match.penalesVisitante !== undefined
+      ) {
+        text += `<br><small>PEN ${match.penalesLocal}-${match.penalesVisitante}</small>`;
+      }
+
+      return text;
+    }
+
+    function renderMatch(match, label) {
+      const localWinner = match.ganadorId && match.ganadorId === match.localId;
+      const visitorWinner = match.ganadorId && match.ganadorId === match.visitanteId;
+
+      return `
+        <article class="match-card">
+          <div class="match-meta">
+            <span>${escapeHTML(label)}</span>
+            <span>${escapeHTML(match.estado || "pendiente")}</span>
+          </div>
+          <div class="vs">
+            ${side(match.local, false, localWinner)}
+            <div class="score">${scoreText(match)}</div>
+            ${side(match.visitante, true, visitorWinner)}
+          </div>
+        </article>
+      `;
+    }
+
+    function filterBySearch(players) {
+      const query = state.search.trim().toLowerCase();
+      if (!query) return players;
+
+      return players.filter(player =>
+        String(player?.username || "").toLowerCase().includes(query)
+      );
+    }
+
+    function groupMatchesSearch(group) {
+      const query = state.search.trim().toLowerCase();
+      if (!query) return true;
+
+      return (group.cursantes || []).some(player =>
+        String(player?.username || "").toLowerCase().includes(query)
+      );
+    }
+
+    function updateStats(data) {
+      const config = data.config || {};
+      const partidos = data.partidos || [];
+      const jugados = partidos.filter(p => p.estado === "jugado" || p.estado === "bye").length;
+
+      els.statCursantes.textContent = data.cursantes?.length || 0;
+      els.statGrupos.textContent = data.grupos?.length || 0;
+      els.statPartidos.textContent = `${jugados}/${partidos.length}`;
+      els.statPuntos.textContent = `V${config.puntosVictoria ?? 3} E${config.puntosEmpate ?? 1} D${config.puntosDerrota ?? 0}`;
+    }
+
+    function renderGroups(data) {
+      const tablas = new Map((data.tablas || []).map(tabla => [tabla.grupo.id, tabla]));
+      const groups = (data.grupos || []).filter(groupMatchesSearch);
+
+      if (!groups.length) {
+        els.groupsContainer.innerHTML = `<div class="empty">No hay grupos para mostrar con estos filtros.</div>`;
+        return;
+      }
+
+      els.groupsContainer.innerHTML = groups.map(group => {
+        const resumen = tablas.get(group.id) || {};
+        const tabla = filterBySearch(resumen.tabla || []);
+        const miembros = filterBySearch(group.cursantes || []);
+        const partidos = resumen.partidos || group.partidos || [];
+
+        const rows = tabla.length
+          ? tabla.map(row => `
+              <tr class="${row.clasifica ? "qualify" : ""}">
+                <td><span class="position-badge">${row.posicion}</span></td>
+                <td class="left"><div class="player-line">${playerAvatar(row)} ${playerName(row)}</div></td>
+                <td>${row.jugados}</td>
+                <td>${row.victorias}</td>
+                <td>${row.empates}</td>
+                <td>${row.derrotas}</td>
+                <td>${row.golesFavor}</td>
+                <td>${row.golesContra}</td>
+                <td>${row.diferencia}</td>
+                <td><strong>${row.puntos}</strong></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="10" class="left">Sin cursantes en la tabla.</td></tr>`;
+
+        return `
+          <article class="group-card">
+            <div class="card-head">
+              <div>
+                <h3>${escapeHTML(group.nombre)}</h3>
+                <p>${group.cantidad ?? (group.cursantes || []).length}/${group.cupos || "—"} cursantes registrados</p>
+              </div>
+              <span class="badge green">Pasan ${group.clasificados ?? 2}</span>
+            </div>
+
+            <div class="members">
+              ${miembros.length ? miembros.map(playerChip).join("") : `<span class="chip">Sin miembros visibles</span>`}
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th class="left">Cursante</th>
+                    <th>J</th>
+                    <th>G</th>
+                    <th>E</th>
+                    <th>P</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>DG</th>
+                    <th>Pts</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+
+            <div class="matches">
+              ${partidos.length
+                ? partidos.map(match => renderMatch(match, `Jornada ${match.jornada || "—"}`)).join("")
+                : `<div class="empty">Sin partidos generados.</div>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderBracket(data) {
+      const eliminatorias = data.eliminatorias || {};
+      const rounds = eliminatorias.rondas || [];
+      const query = state.search.trim().toLowerCase();
+
+      if (eliminatorias.campeon) {
+        els.championContainer.innerHTML = `
+          <article class="champion-card">
+            <span>Campeón actual</span>
+            <div class="champion-name">
+              ${playerAvatar(eliminatorias.campeon)}
+              ${escapeHTML(eliminatorias.campeon.username)}
+            </div>
+          </article>
+        `;
+      } else {
+        els.championContainer.innerHTML = "";
+      }
+
+      if (!rounds.length) {
+        els.bracketContainer.innerHTML = `<div class="empty">Todavía no hay eliminatorias generadas.</div>`;
+        return;
+      }
+
+      const filteredRounds = rounds.map(round => {
+        const matches = query
+          ? (round.partidos || []).filter(match => {
+              const local = String(match.local?.username || "").toLowerCase();
+              const visitante = String(match.visitante?.username || "").toLowerCase();
+              return local.includes(query) || visitante.includes(query);
+            })
+          : (round.partidos || []);
+
+        return { ...round, partidos: matches };
+      }).filter(round => !query || round.partidos.length);
+
+      if (!filteredRounds.length) {
+        els.bracketContainer.innerHTML = `<div class="empty">No hay eliminatorias que coincidan con la búsqueda.</div>`;
+        return;
+      }
+
+      els.bracketContainer.innerHTML = filteredRounds.map(round => `
+        <article class="round-card">
+          <div class="card-head">
+            <div>
+              <h3>${escapeHTML(round.nombre)}</h3>
+              <p>${round.partidos?.length || 0} partido(s)</p>
+            </div>
+            <span class="badge">Ronda</span>
+          </div>
+
+          <div class="matches" style="padding-top:16px">
+            ${(round.partidos || []).map(match => renderMatch(match, `Partido ${match.posicion || "—"}`)).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function render() {
+      if (!state.data) return;
+
+      updateStats(state.data);
+      renderGroups(state.data);
+      renderBracket(state.data);
+    }
+
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+
+      els.tabs.forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tab);
+      });
+
+      els.panelGrupos.classList.toggle("active", tab === "grupos");
+      els.panelEliminatorias.classList.toggle("active", tab === "eliminatorias");
+    }
+
+    async function loadMundial() {
+      document.body.classList.add("loading");
+      els.refreshBtn.disabled = true;
+
+      try {
+        const data = await fetchJSON(`${API_BASE}/mundial`);
+        state.data = data;
+
+        els.serverStatus.textContent = "Online";
+        els.serverText.textContent = "Backend conectado correctamente";
+
+        if (data.config?.nombre) {
+          els.titulo.textContent = data.config.nombre;
+        }
+
+        els.subtitulo.textContent = "Sistema de grupos y eliminatorias para cursantes registrados en Minecraft.";
+
+        const updated = data.meta?.actualizadoEn
+          ? new Date(data.meta.actualizadoEn).toLocaleString()
+          : new Date().toLocaleString();
+
+        els.lastUpdate.textContent = `Actualizado: ${updated}`;
+
+        render();
+      } catch (error) {
+        els.serverStatus.textContent = "Offline";
+        els.serverText.textContent = "No se pudo conectar al backend";
+        els.lastUpdate.textContent = "Sin conexión";
+
+        els.groupsContainer.innerHTML = `
+          <div class="error">
+            <strong>Error cargando el mundial.</strong><br>
+            Revisa que el servidor esté activo y que exista <b>/api/mundial</b>.<br><br>
+            <small>${escapeHTML(error.message)}</small>
+          </div>
+        `;
+
+        els.championContainer.innerHTML = "";
+        els.bracketContainer.innerHTML = `
+          <div class="error">
+            <strong>No se cargaron las eliminatorias.</strong><br>
+            Primero corrige la conexión con el backend.
+          </div>
+        `;
+      } finally {
+        document.body.classList.remove("loading");
+        els.refreshBtn.disabled = false;
+      }
+    }
+
+    els.tabs.forEach(button => {
+      button.addEventListener("click", () => setActiveTab(button.dataset.tab));
+    });
+
+    els.searchInput.addEventListener("input", event => {
+      state.search = event.target.value;
+      render();
+    });
+
+    els.refreshBtn.addEventListener("click", loadMundial);
+
+    setActiveTab("grupos");
+    loadMundial();
+    setInterval(loadMundial, 15000);
+  </script>
+</body>
+</html>

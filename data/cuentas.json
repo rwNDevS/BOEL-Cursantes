@@ -1,0 +1,11 @@
+[
+  {
+    "usuario": "root",
+    "contraseña": "cambiame123",
+    "rol": "admin",
+    "banned": false,
+    "fotoPerfil": null,
+    "descripcion": "",
+    "creadaEn": "2026-06-30T21:17:41.854Z"
+  }
+]
