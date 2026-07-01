@@ -8,34 +8,22 @@
   <style>
     :root {
       --bg: #050505;
-      --bg-soft: #0a0a0a;
       --panel: #0d0f12;
       --panel-2: #12151b;
-      --panel-3: #0f1722;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(214, 182, 69, 0.22);
-
       --text: #f4f6f9;
       --muted: #adb4bf;
       --gold: #d6b645;
-      --gold-soft: #8d7423;
-      --blue-dark: #132033;
-      --shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
-
       --cursante: #8fcf9d;
       --cursante-strong: #62c678;
-      --cursante-dark: #2d6b3a;
       --cursante-soft: rgba(143, 207, 157, 0.12);
       --cursante-border: rgba(143, 207, 157, 0.34);
-
       --danger: #ff8080;
       --danger-soft: rgba(255, 128, 128, 0.12);
-      --warning: #ffcf70;
-
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
       --radius-xl: 22px;
       --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 10px;
       --max-width: 1280px;
     }
 
@@ -522,46 +510,6 @@
       margin-top: 12px;
     }
 
-    .table-scroll {
-      overflow: auto;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #0b1018;
-    }
-
-    table {
-      width: 100%;
-      min-width: 720px;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th,
-    td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      color: #dbe1ea;
-      vertical-align: middle;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 900;
-      background: #0a0f16;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .left {
-      text-align: left;
-    }
-
     .match-card {
       background: #0b1018;
       border: 1px solid var(--border);
@@ -701,10 +649,7 @@
     @media (max-width: 1100px) {
       .tabs,
       .stats,
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-
+      .grid-3,
       .grid-2 {
         grid-template-columns: 1fr;
       }
@@ -764,9 +709,7 @@
         <div class="brand-text">
           <span class="brand-kicker">Brigada 00.EE. • Panel de administración</span>
           <h1>BOEL Mundial Admin</h1>
-          <p>
-            Gestión de cursantes, grupos, puntajes, partidos y fase eliminatoria del mundial.
-          </p>
+          <p>Gestión de cursantes, grupos, puntajes, partidos y fase eliminatoria del mundial.</p>
         </div>
       </div>
 
@@ -804,12 +747,7 @@
 
     <section id="appPanel" class="hidden">
       <section class="toolbar">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Buscar cursante, grupo o partido..."
-          autocomplete="off"
-        />
+        <input id="searchInput" type="text" placeholder="Buscar cursante, grupo o partido..." autocomplete="off" />
         <button class="btn danger" id="logoutBtn">Cerrar sesión</button>
       </section>
 
@@ -887,18 +825,20 @@
             <div class="panel-title">
               <div>
                 <h3>Acciones rápidas</h3>
-                <p>Genera calendario y eliminatorias con los datos actuales.</p>
+                <p>Sortea grupos, genera calendario o reinicia fases.</p>
               </div>
             </div>
 
             <div class="actions">
+              <button class="btn green" id="randomizeGroupsBtn">Sortear grupos</button>
               <button class="btn green" id="generateAllMatchesBtn">Generar partidos de grupos</button>
               <button class="btn gold" id="generateBracketBtn">Generar eliminatorias</button>
               <button class="btn danger" id="resetBracketBtn">Reiniciar eliminatorias</button>
+              <button class="btn danger" id="deleteAllBtn">Borrar todo</button>
             </div>
 
             <div class="notice" style="margin-top:14px">
-              Las eliminatorias usan los clasificados de cada grupo. Si cambias resultados de grupos, vuelve a generar eliminatorias.
+              Sortear grupos borra partidos y eliminatorias actuales para evitar resultados viejos con grupos nuevos.
             </div>
           </article>
         </div>
@@ -950,7 +890,7 @@
       <section id="panelGrupos" class="tab-panel">
         <div class="section-title">
           <h3>Grupos</h3>
-          <p>Crea grupos de 4 o 5 miembros y configura cuántos pasan por grupo.</p>
+          <p>Crea grupos de 4, 5 o 6 miembros y configura cuántos pasan por grupo.</p>
         </div>
 
         <div class="grid-2">
@@ -973,12 +913,13 @@
                 <select id="newGrupoCupos">
                   <option value="4">4 miembros</option>
                   <option value="5">5 miembros</option>
+                  <option value="6">6 miembros</option>
                 </select>
               </div>
 
               <div class="field">
                 <label>Clasificados</label>
-                <input id="newGrupoClasificados" type="number" min="1" max="5" value="2" />
+                <input id="newGrupoClasificados" type="number" min="1" max="6" value="2" />
               </div>
 
               <button class="btn green" type="submit">Crear grupo</button>
@@ -1009,17 +950,28 @@
                 <select id="bulkCupos">
                   <option value="4">4 miembros</option>
                   <option value="5">5 miembros</option>
+                  <option value="6">6 miembros</option>
                 </select>
               </div>
 
               <div class="field">
                 <label>Clasificados</label>
-                <input id="bulkClasificados" type="number" min="1" max="5" value="2" />
+                <input id="bulkClasificados" type="number" min="1" max="6" value="2" />
               </div>
 
               <button class="btn green" type="submit">Crear lote</button>
             </form>
           </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Sorteo de grupos</h3>
+              <p>Reparte aleatoriamente los cursantes en los grupos existentes.</p>
+            </div>
+            <button class="btn green small" id="randomizeGroupsBtn2">Sortear grupos</button>
+          </div>
         </div>
 
         <div id="gruposList" class="list"></div>
@@ -1070,9 +1022,7 @@
       </section>
     </section>
 
-    <p class="footer-note">
-      BOEL Mundial Admin · Panel conectado al backend del sistema.
-    </p>
+    <p class="footer-note">BOEL Mundial Admin · Panel conectado al backend del sistema.</p>
   </main>
 
   <div id="toast" class="toast"></div>
@@ -1150,6 +1100,10 @@
       resetBracketBtn: document.getElementById("resetBracketBtn"),
       resetBracketBtn2: document.getElementById("resetBracketBtn2"),
 
+      randomizeGroupsBtn: document.getElementById("randomizeGroupsBtn"),
+      randomizeGroupsBtn2: document.getElementById("randomizeGroupsBtn2"),
+      deleteAllBtn: document.getElementById("deleteAllBtn"),
+
       toast: document.getElementById("toast")
     };
 
@@ -1210,6 +1164,20 @@
         headers: adminHeaders(),
         body: body === undefined ? undefined : JSON.stringify(body)
       });
+    }
+
+    async function adminRequestFlexible(urls, method = "GET", body = undefined) {
+      let lastError = null;
+
+      for (const url of urls) {
+        try {
+          return await adminRequest(url, method, body);
+        } catch (error) {
+          lastError = error;
+        }
+      }
+
+      throw lastError || new Error("No funcionó ninguna ruta disponible.");
     }
 
     function getGrupoById(id) {
@@ -1299,7 +1267,6 @@
     function queryMatches(value) {
       const q = state.search.trim().toLowerCase();
       if (!q) return true;
-
       return String(value || "").toLowerCase().includes(q);
     }
 
@@ -1342,7 +1309,7 @@
               <h4>${escapeHTML(group.nombre)}</h4>
               <p>${group.cantidad ?? (group.cursantes || []).length}/${group.cupos || "—"} cursantes · pasan ${group.clasificados ?? 2}</p>
             </div>
-            <span class="chip green">Grupo</span>
+            <span class="chip green">Grupo de ${group.cupos || "—"}</span>
           </div>
 
           <div class="meta">
@@ -1422,7 +1389,7 @@
               <h4>${escapeHTML(group.nombre)}</h4>
               <p>${group.cantidad ?? (group.cursantes || []).length}/${group.cupos || "—"} cursantes · pasan ${group.clasificados ?? 2}</p>
             </div>
-            <span class="chip green">Grupo</span>
+            <span class="chip green">Grupo de ${group.cupos || "—"}</span>
           </div>
 
           <div class="form-grid">
@@ -1436,12 +1403,13 @@
               <select id="grupoCupos-${group.id}">
                 <option value="4" ${Number(group.cupos) === 4 ? "selected" : ""}>4 miembros</option>
                 <option value="5" ${Number(group.cupos) === 5 ? "selected" : ""}>5 miembros</option>
+                <option value="6" ${Number(group.cupos) === 6 ? "selected" : ""}>6 miembros</option>
               </select>
             </div>
 
             <div class="field">
               <label>Clasificados</label>
-              <input id="grupoClasificados-${group.id}" type="number" min="1" max="5" value="${group.clasificados ?? 2}" />
+              <input id="grupoClasificados-${group.id}" type="number" min="0" max="${group.cupos || 6}" value="${group.clasificados ?? 2}" />
             </div>
           </div>
 
@@ -1864,6 +1832,32 @@
       }
     }
 
+    async function randomizarGrupos() {
+      const confirmar = confirm(
+        "¿Sortear/randomizar todos los cursantes entre los grupos existentes? Esto borrará partidos y eliminatorias actuales."
+      );
+
+      if (!confirmar) return;
+
+      try {
+        await adminRequestFlexible([
+          `${API_BASE}/admin/grupos/randomizar`,
+          `${API_BASE}/admin/grupos/sortear`,
+          `${API_BASE}/admin/randomizar-grupos`,
+          `${API_BASE}/admin/sortear-grupos`
+        ], "POST", {
+          soloSinGrupo: false,
+          reiniciarPartidos: true
+        });
+
+        toast("Grupos sorteados correctamente.");
+        await loadMundial();
+        setActiveTab("grupos");
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
     async function generarPartidosGrupo(id) {
       try {
         await adminRequest(`${API_BASE}/admin/grupos/${id}/generar-partidos`, "POST");
@@ -1953,6 +1947,34 @@
       }
     }
 
+    async function borrarTodo() {
+      const confirmacion = prompt(
+        'Esto borrará cursantes, grupos, partidos y eliminatorias. Escribe BORRAR TODO para confirmar.'
+      );
+
+      if (confirmacion !== "BORRAR TODO") {
+        toast("Borrado cancelado.");
+        return;
+      }
+
+      try {
+        await adminRequestFlexible([
+          `${API_BASE}/admin/mundial/reset`,
+          `${API_BASE}/admin/mundial/borrar-todo`,
+          `${API_BASE}/admin/reset`,
+          `${API_BASE}/admin/borrar-todo`
+        ], "DELETE", {
+          confirmar: "BORRAR TODO"
+        });
+
+        toast("Mundial borrado por completo.");
+        await loadMundial();
+        setActiveTab("resumen");
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+
     els.loginForm.addEventListener("submit", login);
     els.logoutBtn.addEventListener("click", logout);
     els.refreshBtn.addEventListener("click", loadMundial);
@@ -1967,6 +1989,10 @@
     els.generateBracketBtn2.addEventListener("click", generarEliminatorias);
     els.resetBracketBtn.addEventListener("click", resetEliminatorias);
     els.resetBracketBtn2.addEventListener("click", resetEliminatorias);
+
+    els.randomizeGroupsBtn.addEventListener("click", randomizarGrupos);
+    els.randomizeGroupsBtn2.addEventListener("click", randomizarGrupos);
+    els.deleteAllBtn.addEventListener("click", borrarTodo);
 
     els.searchInput.addEventListener("input", event => {
       state.search = event.target.value;
