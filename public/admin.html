@@ -1883,22 +1883,42 @@
         const golesLocal = document.getElementById(`gl-${id}`).value;
         const golesVisitante = document.getElementById(`gv-${id}`).value;
 
-        if (golesLocal === "" || golesVisitante === "") {
-          toast("Faltan goles local/visitante.", "error");
+        const glNum = Number(golesLocal);
+        const gvNum = Number(golesVisitante);
+
+        if (
+          golesLocal === "" || golesVisitante === "" ||
+          !isFinite(glNum) || !isFinite(gvNum) ||
+          !Number.isInteger(glNum) || !Number.isInteger(gvNum) ||
+          glNum < 0 || gvNum < 0
+        ) {
+          toast("Faltan goles local/visitante o el valor no es válido.", "error");
           return;
         }
 
         const body = {
-          golesLocal: Number(golesLocal),
-          golesVisitante: Number(golesVisitante)
+          golesLocal: glNum,
+          golesVisitante: gvNum
         };
 
         if (isElim) {
           const penalesLocal = document.getElementById(`pl-${id}`)?.value;
           const penalesVisitante = document.getElementById(`pv-${id}`)?.value;
 
-          body.penalesLocal = penalesLocal === "" || penalesLocal === undefined ? null : Number(penalesLocal);
-          body.penalesVisitante = penalesVisitante === "" || penalesVisitante === undefined ? null : Number(penalesVisitante);
+          const plNum = penalesLocal === "" || penalesLocal === undefined ? null : Number(penalesLocal);
+          const pvNum = penalesVisitante === "" || penalesVisitante === undefined ? null : Number(penalesVisitante);
+
+          if (plNum !== null && (!isFinite(plNum) || !Number.isInteger(plNum) || plNum < 0)) {
+            toast("El valor de penales local no es válido.", "error");
+            return;
+          }
+          if (pvNum !== null && (!isFinite(pvNum) || !Number.isInteger(pvNum) || pvNum < 0)) {
+            toast("El valor de penales visitante no es válido.", "error");
+            return;
+          }
+
+          body.penalesLocal = plNum;
+          body.penalesVisitante = pvNum;
         }
 
         await adminRequest(`${API_BASE}/admin/partidos/${id}/resultado`, "PATCH", body);
